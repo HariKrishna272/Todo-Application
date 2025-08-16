@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TODOs</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>✅ TODOs</h1>
+        <form class="add-form" action="/todos" method="POST">
+          <label for="task" class="sr-only">New task</label>
+          <input id="task" name="task" type="text" placeholder="Add a new task..." required />
+          <button type="submit" class="btn">Add</button>
+        </form>
+      </header>
+
+      <section>
+        <% if (items && items.length) { %>
+          <ul class="list">
+            <% items.forEach(item => { %>
+              <li class="item <%= item.completed ? 'done' : '' %>">
+                <form action="/todos/<%= item._id %>/toggle" method="POST" class="inline">
+                  <button title="Toggle complete" class="icon-btn" aria-label="Toggle complete">
+                    <span><%= item.completed ? '☑' : '☐' %></span>
+                  </button>
+                </form>
+                <span class="task"><%= item.task %></span>
+                <form action="/todos/<%= item._id %>/delete" method="POST" class="inline">
+                  <button class="danger icon-btn" title="Delete" aria-label="Delete">🗑</button>
+                </form>
+              </li>
+            <% }) %>
+          </ul>
+        <% } else { %>
+          <p class="empty">No tasks yet. Add your first one!</p>
+        <% } %>
+      </section>
+    </main>
+    <script src="/js/app.js" defer></script>
+  </body>
+</html>
